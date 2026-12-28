@@ -64,6 +64,7 @@ main{max-width:640px;margin:16px auto 40px;padding:0 14px}
 <form id="frm" novalidate>
 <section class="card">
   <h2>نوع الإعلان</h2>
+  <div class="f" style="margin-bottom:12px"><label for="adno">رقم الإعلان</label><input id="adno" inputmode="numeric" dir="ltr" autocomplete="off" style="font-weight:800;text-align:right"><p class="note" id="nomsg">يتسلسل لحاله، وتقدر تعدّله.</p></div>
   <div class="seg">
     <label><input type="radio" name="kind" value="عرض" checked><span>عرض</span></label>
     <label><input type="radio" name="kind" value="طلب"><span>طلب</span></label>
@@ -186,6 +187,7 @@ function build(){
   const kind=radio('kind'),pur=radio('purpose');
   const L=[];
   L.push(`🏠 *${kind} ${val('type')||'عقار'} لل${pur}* — قناة دايركت العقارية`);
+  if(val('adno'))L.push(`🔢 رقم ال${kind}: ${val('adno')}`);
   L.push('');
   const loc=[val('city'),val('hood')&&('حي '+val('hood'))].filter(Boolean).join(' – ');
   const rows=[
@@ -205,6 +207,15 @@ function build(){
   if(val('fal'))L.push('🪪 رخصة فال: '+val('fal'));
   return L.join('\n');
 }
+// ترقيم الإعلانات: يبدأ من 1001، ويزيد مع كل إعلان جديد بعد ما ينرسل أو ينتسخ اللي قبله
+let used=false;
+const saveNo=()=>{try{localStorage.setItem('direct-no',JSON.stringify({n:val('adno'),used}))}catch(e){}};
+const latin=t=>t.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/\D/g,'');
+const nextNo=()=>{if(!used)return;used=false;$('adno').value=(parseInt(latin(val('adno')))||1000)+1;$('nomsg').textContent='يتسلسل لحاله، وتقدر تعدّله.';saveNo()};
+const markUsed=()=>{if(!val('adno'))return;used=true;$('nomsg').textContent='انرسل بهذا الرقم. لإعلان جديد اضغط «مسح الحقول» ويجيك الرقم اللي بعده.';saveNo()};
+try{const o=JSON.parse(localStorage.getItem('direct-no')||'{}');$('adno').value=o.n||'1001';used=!!o.used}catch(e){$('adno').value='1001'}
+nextNo();
+$('adno').addEventListener('input',()=>{const p=latin($('adno').value);if(p!==$('adno').value)$('adno').value=p;used=false;saveNo()});
 function missing(){
   const m=[];if(!val('type'))m.push('نوع العقار');if(!val('city'))m.push('المدينة');
   if(!val('name'))m.push('الاسم');if(!/^0?5\d{8}$|^9665\d{8}$/.test(val('phone').replace(/\s/g,'')))m.push('جوال صحيح');
@@ -219,10 +230,11 @@ function update(){
   try{localStorage.setItem('direct-adv',JSON.stringify({name:val('name'),phone:val('phone'),fal:val('fal'),role:val('role')}))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem('direct-adv')||'{}');['name','phone','fal','role'].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}if(!$('role').value)$('role').selectedIndex=0;
+$('wa').addEventListener('click',markUsed);
 document.addEventListener('input',update);document.addEventListener('change',update);
 $('frm').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(build());$('cp').textContent='تم النسخ ✓'}
+  try{await navigator.clipboard.writeText(build());if(!missing().length)markUsed();$('cp').textContent='تم النسخ ✓'}
   catch(e){const r=document.createRange();r.selectNodeContents($('prev'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cp').textContent='حدّد النص وانسخه'}
   setTimeout(()=>$('cp').textContent='نسخ النص',1800);
 });
@@ -233,7 +245,7 @@ const pick=(id,list,t)=>{const hit=[...list].sort((a,b)=>b.length-a.length).find
 const num=s=>s.replace(/[,،\s]/g,'');
 function fill(){
   const raw=$('paste').value;if(!raw.trim()){$('fillmsg').textContent='الصق النص أولاً.';return}
-  const t=norm(raw);let c=0;
+  nextNo();const t=norm(raw);let c=0;
   if(/طلب|مطلوب|ابغى|ابحث/.test(t)){setRadio('kind','طلب');c++}else if(/عرض|للبيع|متاح/.test(t)){setRadio('kind','عرض');c++}
   if(/شراء|للشراء/.test(t)){setRadio('purpose','شراء');c++}else if(/استثمار/.test(t)){setRadio('purpose','استثمار');c++}else if(/بيع/.test(t)){setRadio('purpose','بيع');c++}
   c+=pick('type',types,t);c+=pick('city',cities,t);
@@ -258,7 +270,7 @@ function fill(){
   update();
 }
 $('fill').addEventListener('click',fill);
-$('clr').addEventListener('click',()=>{['hood','area','price','street','desc','map','paste'].forEach(k=>$(k).value='');['type','city','age','face'].forEach(k=>$(k).value='');$('fillmsg').textContent='تم مسح الحقول.';update()});
+$('clr').addEventListener('click',()=>{nextNo();['hood','area','price','street','desc','map','paste'].forEach(k=>$(k).value='');['type','city','age','face'].forEach(k=>$(k).value='');$('fillmsg').textContent='تم مسح الحقول.';update()});
 update();
 }
 </script>
@@ -302,7 +314,7 @@ function draw(T){
   const i=Math.min(Math.floor(T/SL),SC-1),t=(T-i*SL)/SL,a=ease(t*3),out=t>.88?1-(t-.88)/.12:1,A=a*out,dy=(1-a)*60;
   x.save();x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';bg(i,t);
   const loc=[v('city'),v('hood')&&'حي '+v('hood')].filter(Boolean).join(' – ');
-  if(i===0){logo(W/2,400+dy,340,A);text('قناة دايركت العقارية',660+dy,54,'#fff',800,A);text('عروض وطلبات عقارية',735+dy,34,'#d8f1ef',500,A);pill(kind()==='طلب'?'طلب جديد':'عرض جديد',890+dy,A)}
+  if(i===0){logo(W/2,400+dy,340,A);text('قناة دايركت العقارية',660+dy,54,'#fff',800,A);text('عروض وطلبات عقارية',735+dy,34,'#d8f1ef',500,A);pill(kind()==='طلب'?'طلب جديد':'عرض جديد',890+dy,A);if(v('adno'))text('رقم '+v('adno'),1010+dy,46,'#fff',800,A)}
   if(i===1){pill(`${kind()} لل${pur()}`,380+dy,A);const h=text(v('type')||'عقار',560+dy,110,'#fff',800,A);if(loc)text('📍 '+loc,560+h+40+dy,48,AC,700,A)}
   if(i===2){let y=330+dy;text('التفاصيل',260+dy,56,AC,800,A);y+=stat('المساحة',v('area')&&v('area')+' م²',y,A);y+=stat('السعر',v('price')&&money(v('price')),y,A);y+=stat('عرض الشارع',v('street')&&v('street')+' م',y,A)}
   if(i===3){let y=330+dy;const has=v('age')||v('face');if(has){text('مواصفات',260+dy,56,AC,800,A);y+=stat('الواجهة',v('face'),y,A);y+=stat('عمر العقار',v('age'),y,A)}
