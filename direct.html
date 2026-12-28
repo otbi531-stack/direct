@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إضافة جديد – قناة دايركت العقارية</title>
+<meta name="claude:search" content="نموذج مستقل لإضافة عرض أو طلب عقاري بتصميم قناة دايركت العقارية. يعبّئ المستخدم تفاصيل العقار ثم يرسلها رسالة منسّقة عبر واتساب أو ينسخها. صفحة نموذج عربية بترويسة بنية وخلفية بيج تشبه شاشة إضافة إعلان في تطبيق عقاري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pt:#6b3d1a;--pt2:#4a2810;--ac:#c9a24a;--bg:#f4eee3;--card:#fffdf8;--ink:#2c1d10;--mut:#6b6458;--ln:#e5dccb;--fld:#faf6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(160deg,var(--pt),var(--pt2));color:#fff;padding:20px 16px 26px;text-align:center}
+.logo{width:120px;height:120px;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 6px 18px #0004}
+header h1{margin:0;font-size:30px;line-height:1.1;font-weight:800}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+main{max-width:640px;margin:16px auto 40px;padding:0 14px}
+.pcard{padding:12px 14px}.pcard h2{font-size:16px;margin-bottom:8px}.pcard textarea{min-height:64px!important;font-size:15px}.pcard .btns{margin-top:8px}.pcard .btn{min-height:42px;font-size:15px}.pcard .note{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px #0001}
+.card h2{margin:0 0 12px;font-size:18px;color:var(--pt);display:flex;gap:8px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--fld);border:1px solid var(--ln);border-radius:14px;padding:5px;margin-bottom:12px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;padding:10px 4px;border-radius:10px;font-weight:700;cursor:pointer;min-height:44px}
+.seg input:checked+span{background:var(--pt);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.full{grid-column:1/-1}
+.f label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px;font-weight:500}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--fld);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;min-height:46px}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--pt);border-color:transparent}
+.req{color:#c0392b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1px solid var(--ln);border-radius:99px;cursor:pointer;font-size:15px;background:var(--fld)}
+.chips input:checked+span{background:var(--pt);border-color:var(--pt);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--ac)}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+</style>
+<header>
+  <img class="logo" id="logoimg" alt="شعار قناة دايركت العقارية" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNzIwIiB2aWV3Qm94PSIwIDAgMzYwIDM2MCI+PGNpcmNsZSBjeD0iMTgwIiBjeT0iMTgwIiByPSIxODAiIGZpbGw9IiM2YjNkMWEiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxODAiIHI9IjE2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDlhOTRlIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBmaWxsPSIjZjZlYWQ1IiBkPSJNNzggMjYyVjE1OGw1Mi0zNHYxMzh6Ii8+PHBhdGggZmlsbD0iI2Q5YTk0ZSIgZD0iTTEzOCAyNjJWODRoNzJ2MTc4eiIvPjxwYXRoIGZpbGw9IiNmNmVhZDUiIGQ9Ik0yMTggMjYyVjE0Mmw1OCAzMHY5MHoiLz48cGF0aCBmaWxsPSIjNmIzZDFhIiBkPSJNMTUyIDEwNGgxNnYxOGgtMTZ6bTI4IDBoMTZ2MThoLTE2ek0xNTIgMTM4aDE2djE4aC0xNnptMjggMGgxNnYxOGgtMTZ6TTE1MiAxNzJoMTZ2MThoLTE2em0yOCAwaDE2djE4aC0xNnpNMTYyIDI2MnYtNDBoMjR2NDB6TTk0IDE3MGgxNnYxOEg5NHptMCAzNGgxNnYxOEg5NHpNMjQwIDE4NGgxNnYxOGgtMTZ6bTAgMzRoMTZ2MThoLTE2eiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBkPSJNODQgMjg4aDE4ME0yNDIgMjY4bDI0IDIwLTI0IDIwIi8+PC9zdmc+">
+  <h1>إضافة جديد</h1>
+  <p>قناة دايركت العقارية — املأ الحقول وأرسلها للقناة</p>
+</header>
+
+<main>
+<section class="card pcard">
+  <h2>لصق المعلومات وتعبئة الحقول</h2>
+  <div class="f"><textarea id="paste" aria-label="الصق نص الإعلان" rows="2" placeholder="الصق نص الإعلان هنا…"></textarea></div>
+  <div class="btns">
+    <button class="btn wa" id="fill" type="button">تعبئة الحقول</button>
+    <button class="btn cp" id="clr" type="button">مسح الحقول</button>
+  </div>
+  <p class="note" id="fillmsg">راجع الحقول بعد التعبئة وعدّل ما يلزم.</p>
+</section>
+<form id="frm" novalidate>
+<section class="card">
+  <h2>نوع الإعلان</h2>
+  <div class="seg">
+    <label><input type="radio" name="kind" value="عرض" checked><span>عرض</span></label>
+    <label><input type="radio" name="kind" value="طلب"><span>طلب</span></label>
+  </div>
+  <div class="seg">
+    <label><input type="radio" name="purpose" value="بيع" checked><span>بيع</span></label>
+    <label><input type="radio" name="purpose" value="شراء"><span>شراء</span></label>
+    <label><input type="radio" name="purpose" value="استثمار"><span>استثمار</span></label>
+  </div>
+  <div class="grid">
+    <div class="f full"><label for="type">نوع العقار <span class="req">*</span></label>
+      <input id="type" list="typelist" placeholder="اكتب نوع العقار، مثال: شقة، أرض، فيلا"><datalist id="typelist"></datalist></div>
+    <div class="f"><label for="city">المدينة <span class="req">*</span></label>
+      <select id="city"><option value="">اختر</option></select></div>
+    <div class="f"><label for="hood">الحي</label><input id="hood" placeholder="مثال: الشاطئ"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>تفاصيل العقار</h2>
+  <div class="grid">
+    <div class="f"><label for="area">المساحة (م²)</label><input id="area" inputmode="numeric"></div>
+    <div class="f"><label for="price">السعر (ريال)</label><input id="price" inputmode="numeric" placeholder="أو: على السوم"></div>
+    <div class="f"><label for="age">عمر العقار</label><select id="age"></select></div>
+    <div class="f"><label for="face">الواجهة</label><select id="face"></select></div>
+    <div class="f full"><label for="street">عرض الشارع (م)</label><input id="street" inputmode="numeric"></div>
+  </div>
+</section>
+
+
+<section class="card">
+  <h2>الوصف والروابط</h2>
+  <div class="grid">
+    <div class="f full"><label for="desc">الوصف</label><textarea id="desc" placeholder="اكتب وصفاً مختصراً للعقار أو الطلب"></textarea></div>
+    <div class="f full"><label for="map">رابط الموقع (خرائط جوجل)</label><input id="map" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/..."></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>بيانات المعلن</h2>
+  <div class="grid">
+    <div class="f"><label for="name">الاسم <span class="req">*</span></label><input id="name" autocomplete="name"></div>
+    <div class="f"><label for="phone">الجوال <span class="req">*</span></label><input id="phone" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div>
+    <div class="f"><label for="fal">رقم رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr"></div>
+    <div class="f"><label for="role">الصفة</label><select id="role"><option>وسيط عقاري</option><option>مالك</option><option>وكيل</option><option>مباشر المالك</option><option>مباشر المشتري</option><option>مع المالك</option><option>مع المشتري</option><option>مع الوكيل</option><option>مع مباشر المالك</option><option>مع مباشر المشتري</option></select></div>
+  </div>
+</section>
+</form>
+</main>
+
+<style>
+.prev{white-space:pre-wrap;background:#f6ead5;color:#33200f;border-radius:14px 14px 4px 14px;padding:14px;font-size:15px;line-height:1.7;border:1px solid #e0c9a0;max-height:340px;overflow:auto}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.wa{background:var(--pt);color:#fff}.cp{background:var(--fld);color:var(--ink);border:1px solid var(--ln)}
+.btn:focus-visible{outline:3px solid var(--ac)}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+#err{color:#c0392b;font-size:14px;margin:8px 0 0;min-height:1em}
+</style>
+<main style="margin-top:0">
+<section class="card">
+  <h2>معاينة الرسالة</h2>
+  <div class="prev" id="prev"></div>
+  <p id="err"></p>
+  <div class="btns">
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">إرسال للقناة</a>
+    <button class="btn cp" id="cp" type="button">نسخ النص</button>
+  </div>
+  <p class="note">يحفظ النموذج آخر بيانات المعلن في جهازك فقط لتسهيل الإضافة القادمة.</p>
+</section>
+
+<style>
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center}
+#cv,#vout{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:16px;background:#4a2810;display:block}
+#vout{display:none}
+.vbar{height:8px;width:100%;background:var(--fld);border:1px solid var(--ln);border-radius:9px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:var(--ac)}
+.up{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:2px dashed var(--ln);border-radius:14px;cursor:pointer;font-weight:700;color:var(--mut);width:100%}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+</style>
+<section class="card">
+  <h2>إنتاج فيديو ترويجي</h2>
+  <p class="note" style="margin:0 0 10px">فيديو عمودي 15 ثانية من بيانات الإعلان، مناسب لحالة الواتساب وتيك توك. أضف صور العقار (اختياري).</p>
+  <div class="vwrap">
+    <label class="up"><input type="file" id="pics" accept="image/*" multiple>+ إضافة صور العقار</label>
+    <div class="thumbs" id="thumbs"></div>
+    <canvas id="cv" width="720" height="1280"></canvas>
+    <video id="vout" controls playsinline></video>
+    <div class="vbar"><i id="vprog"></i></div>
+    <p class="note" id="vmsg" style="margin:0">اضغط «معاينة» لتشوف الفيديو، ثم «إنتاج الفيديو».</p>
+  </div>
+  <div class="btns">
+    <button class="btn cp" id="vprev" type="button">معاينة</button>
+    <button class="btn wa" id="vmake" type="button">إنتاج الفيديو</button>
+  </div>
+  <div class="btns" style="grid-template-columns:minmax(0,1fr)">
+    <button class="btn wa" id="vsave" type="button" hidden>حفظ الفيديو</button>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const opts=(id,arr,first='—')=>$(id).innerHTML=(first?`<option value="">${first}</option>`:'')+arr.map(v=>`<option>${v}</option>`).join('');
+const types=['شقة','فيلا','دور','دوبلكس','أرض سكنية','أرض تجارية','عمارة','استراحة','مزرعة','محل تجاري','مكتب','مستودع','شاليه'];
+$('typelist').innerHTML=types.map(v=>`<option value="${v}">`).join('');
+const cities=['جدة','مكة المكرمة','المدينة المنورة','الرياض','الدمام','الخبر','الطائف','أبها','خميس مشيط','تبوك','بريدة','حائل','جازان','نجران','ينبع','الأحساء'];
+$('city').innerHTML='<option value="">اختر</option>'+cities.map(v=>`<option>${v}</option>`).join('');
+opts('age',['جديد','أقل من سنة','1–5 سنوات','6–10 سنوات','11–20 سنة','أكثر من 20']);
+opts('face',['شمال','جنوب','شرق','غرب','شمالية شرقية','شمالية غربية','جنوبية شرقية','جنوبية غربية','زاوية','3 شوارع']);
+
+const val=id=>$(id).value.trim();
+const radio=nm=>document.querySelector(`input[name=${nm}]:checked`).value;
+const money=s=>/^\d+$/.test(s.replace(/,/g,''))?Number(s.replace(/,/g,'')).toLocaleString('en-US')+' ريال':s;
+
+function build(){
+  const kind=radio('kind'),pur=radio('purpose');
+  const L=[];
+  L.push(`🏠 *${kind} ${val('type')||'عقار'} لل${pur}* — قناة دايركت العقارية`);
+  L.push('');
+  const loc=[val('city'),val('hood')&&('حي '+val('hood'))].filter(Boolean).join(' – ');
+  const rows=[
+    ['📍 الموقع',loc],
+    ['📐 المساحة',val('area')&&val('area')+' م²'],
+    ['💰 السعر',val('price')&&money(val('price'))],
+    ['📅 عمر العقار',val('age')],['🧭 الواجهة',val('face')],
+    ['🛣 عرض الشارع',val('street')&&val('street')+' م']
+  ];
+  rows.forEach(([k,v])=>v&&L.push(`${k}: ${v}`));
+  if(val('desc')){L.push('');L.push('📝 '+val('desc'))}
+  if(val('map'))L.push('');
+  if(val('map'))L.push('🗺 الموقع على الخريطة: '+val('map'));
+  L.push('');L.push('━━━━━━━━━━');
+  L.push(`👤 ${val('name')||'—'} (${val('role')})`);
+  if(val('phone'))L.push('📞 '+val('phone'));
+  if(val('fal'))L.push('🪪 رخصة فال: '+val('fal'));
+  return L.join('\n');
+}
+function missing(){
+  const m=[];if(!val('type'))m.push('نوع العقار');if(!val('city'))m.push('المدينة');
+  if(!val('name'))m.push('الاسم');if(!/^0?5\d{8}$|^9665\d{8}$/.test(val('phone').replace(/\s/g,'')))m.push('جوال صحيح');
+  return m;
+}
+function update(){
+  const t=build();$('prev').textContent=t;
+  const m=missing();const wa=$('wa');
+  $('err').textContent=m.length?'أكمل: '+m.join('، '):'';
+  wa.href=`https://wa.me/?text=${encodeURIComponent(t)}`;
+  wa.setAttribute('aria-disabled',m.length?'true':'false');
+  try{localStorage.setItem('direct-adv',JSON.stringify({name:val('name'),phone:val('phone'),fal:val('fal'),role:val('role')}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('direct-adv')||'{}');['name','phone','fal','role'].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+document.addEventListener('input',update);document.addEventListener('change',update);
+$('frm').addEventListener('submit',e=>e.preventDefault());
+$('cp').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(build());$('cp').textContent='تم النسخ ✓'}
+  catch(e){const r=document.createRange();r.selectNodeContents($('prev'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cp').textContent='حدّد النص وانسخه'}
+  setTimeout(()=>$('cp').textContent='نسخ النص',1800);
+});
+const AR='٠١٢٣٤٥٦٧٨٩';
+const norm=s=>s.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[إأآ]/g,'ا').replace(/ة/g,'ه');
+const setRadio=(nm,v)=>{const r=document.querySelector(`input[name=${nm}][value="${v}"]`);if(r)r.checked=true};
+const pick=(id,list,t)=>{const hit=[...list].sort((a,b)=>b.length-a.length).find(o=>t.includes(norm(o)));if(hit){$(id).value=hit;return 1}return 0};
+const num=s=>s.replace(/[,،\s]/g,'');
+function fill(){
+  const raw=$('paste').value;if(!raw.trim()){$('fillmsg').textContent='الصق النص أولاً.';return}
+  const t=norm(raw);let c=0;
+  if(/طلب|مطلوب|ابغى|ابحث/.test(t)){setRadio('kind','طلب');c++}else if(/عرض|للبيع|متاح/.test(t)){setRadio('kind','عرض');c++}
+  if(/شراء|للشراء/.test(t)){setRadio('purpose','شراء');c++}else if(/استثمار/.test(t)){setRadio('purpose','استثمار');c++}else if(/بيع/.test(t)){setRadio('purpose','بيع');c++}
+  c+=pick('type',types,t);c+=pick('city',cities,t);
+  let m;
+  if(m=raw.match(/حي\s*[:：]?\s+([^\s،,.\n:]+(?:\s+[^\s،,.\n\d:]+)?)/)){$('hood').value=m[1].replace(/\s+(المساحه|المساحة|مساحه|مساحة|السعر|بسعر|شارع)$/,'');c++}
+  if(m=t.match(/مساحه[^\d]{0,12}([\d,،.]+)/)||t.match(/([\d,،.]+)\s*(م2|م²|متر|م(?![\u0600-\u06FF]))/)){$('area').value=num(m[1]);c++}
+  if(m=t.match(/(?:السعر|سعر|بسعر|المطلوب)[^\d]{0,12}([\d,،.]+\s*(?:الف|مليون)?)/)){let p=num(m[1]);if(/مليون/.test(m[1]))p=String(parseFloat(p)*1e6);else if(/الف/.test(m[1]))p=String(parseFloat(p)*1e3);$('price').value=p;c++}
+  else if(/سوم/.test(t)){$('price').value='على السوم';c++}
+  if(m=t.match(/شارع[^\d]{0,8}(\d+)/)){$('street').value=m[1];c++}
+  c+=pick('face',['شمالية شرقية','شمالية غربية','جنوبية شرقية','جنوبية غربية','3 شوارع','زاوية','شمال','جنوب','شرق','غرب'],t.replace(/شماليه/g,'شمال').replace(/جنوبيه/g,'جنوب').replace(/شرقيه/g,'شرق').replace(/غربيه/g,'غرب'))||0;
+  if(/جديد/.test(t)){$('age').value='جديد';c++}
+  if(m=t.match(/(?:\+?966|0)5\d{8}/)){$('phone').value=m[0].replace('+','');c++}
+  if(m=t.match(/فال[^\d]{0,10}(\d{6,})/)){$('fal').value=m[1];c++}
+  const urls=raw.match(/https?:\/\/\S+/g)||[];
+  urls.forEach(u=>{if(/maps|goo\.gl|google\.[a-z.]+\/maps/.test(u)){$('map').value=u;c++}});
+  const role=['مع مباشر المالك','مع مباشر المشتري','مع المالك','مع المشتري','مع الوكيل','مباشر المالك','مباشر المشتري','وسيط عقاري','وكيل','مالك'].find(r=>t.includes(norm(r)));if(role){$('role').value=role;c++}
+  const fieldRx=[/عرض|طلب|مطلوب|للبيع|بيع|شراء|استثمار/,/حي[\s:]/,/مساحه|م2|م²|متر/,/سعر|سوم|ريال|الف|مليون/,/شارع/,/واجه|شمال|جنوب|شرق|غرب|زاويه/,/عمر|جديد/,/(?:\+?966|0)5\d{8}/,/فال/,/https?:\/\//,/وسيط|مالك|وكيل|مباشر|تواصل|جوال|واتس/,
+    new RegExp(types.map(norm).join('|')),new RegExp(cities.map(norm).join('|'))];
+  const rest=raw.split(/\n|،|؛|,(?!\d)|\s[-–]\s|\.(?!\d)/).map(s=>s.trim()).filter(s=>s&&!fieldRx.some(r=>r.test(norm(s))));
+  if(rest.length){$('desc').value=rest.join('، ');c++}
+  $('fillmsg').textContent=c?`تمت تعبئة ${c} حقل — راجعها وعدّل ما يلزم.`:'ما قدرت أتعرّف على حقول، عبّئها يدوياً.';
+  update();
+}
+$('fill').addEventListener('click',fill);
+$('clr').addEventListener('click',()=>{['hood','area','price','street','desc','map','paste'].forEach(k=>$(k).value='');['type','city','age','face'].forEach(k=>$(k).value='');$('fillmsg').textContent='تم مسح الحقول.';update()});
+update();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),x=cv.getContext('2d'),W=720,H=1280,DUR=15,SC=5,SL=DUR/SC;
+const PT='#6b3d1a',PT2='#4a2810',AC='#c9a24a';
+let pics=[],blob=null,ext='webm',busy=false,raf=0;
+const v=id=>($(id)?.value||'').trim();
+const kind=()=>document.querySelector('input[name=kind]:checked').value;
+const pur=()=>document.querySelector('input[name=purpose]:checked').value;
+const money=s=>/^\d+$/.test(s.replace(/,/g,''))?Number(s.replace(/,/g,'')).toLocaleString('en-US')+' ريال':s;
+const F=(w,s)=>`${w} ${s}px Tajawal, system-ui, sans-serif`;
+const ease=t=>1-Math.pow(1-Math.min(Math.max(t,0),1),3);
+
+$('pics').addEventListener('change',async e=>{
+  const fs=[...e.target.files].slice(0,5);pics=[];$('thumbs').innerHTML='';
+  for(const f of fs){const u=URL.createObjectURL(f);const im=new Image();im.src=u;await im.decode().catch(()=>{});pics.push(im);
+    const t=document.createElement('img');t.src=u;t.alt='';$('thumbs').appendChild(t)}
+  draw(0.5);
+});
+
+function wrap(t,maxW){const w=t.split(/\s+/),L=[];let l='';for(const s of w){const n=l?l+' '+s:s;if(x.measureText(n).width>maxW&&l){L.push(l);l=s}else l=n}if(l)L.push(l);return L}
+function text(t,y,size,col,w=800,a=1){x.globalAlpha=a;x.font=F(w,size);x.fillStyle=col;const L=wrap(t,W-120);L.forEach((l,i)=>x.fillText(l,W/2,y+i*size*1.25));x.globalAlpha=1;return L.length*size*1.25}
+function bg(i,t){
+  const im=pics.length?pics[i%pics.length]:null;
+  if(im&&im.naturalWidth){const z=1.05+0.1*t,r=Math.max(W/im.naturalWidth,H/im.naturalHeight)*z,iw=im.naturalWidth*r,ih=im.naturalHeight*r;
+    x.drawImage(im,(W-iw)/2+(i%2?-20:20)*t,(H-ih)/2,iw,ih);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(74,40,16,.55)');g.addColorStop(.5,'rgba(74,40,16,.35)');g.addColorStop(1,'rgba(35,18,6,.92)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,PT);g.addColorStop(1,PT2);x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(201,162,74,.12)';x.lineWidth=2;for(let k=0;k<6;k++){x.beginPath();x.arc(W*.8,H*.15,120+k*90+t*40,0,7);x.stroke()}}
+}
+const LG=$('logoimg');
+function logo(cx,cy,s,a){if(!LG.complete||!LG.naturalWidth)return;x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;x.drawImage(LG,cx-s/2,cy-s/2,s,s);x.shadowBlur=0;x.globalAlpha=1}
+function pill(t,y,a){x.globalAlpha=a;x.font=F(800,40);const w=x.measureText(t).width+70;x.fillStyle=AC;x.beginPath();x.roundRect(W/2-w/2,y-46,w,72,36);x.fill();x.fillStyle=PT2;x.fillText(t,W/2,y+2);x.globalAlpha=1}
+function stat(label,val,y,a){if(!val)return 0;x.globalAlpha=a;x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.roundRect(60,y,W-120,190,28);x.fill();
+  x.strokeStyle='rgba(201,162,74,.6)';x.lineWidth=2;x.stroke();x.globalAlpha=1;text(label,y+62,34,'#f0e2c8',500,a);text(val,y+140,62,'#fff',800,a);return 220}
+
+function draw(T){
+  const i=Math.min(Math.floor(T/SL),SC-1),t=(T-i*SL)/SL,a=ease(t*3),out=t>.88?1-(t-.88)/.12:1,A=a*out,dy=(1-a)*60;
+  x.save();x.textAlign='center';x.direction='rtl';x.textBaseline='alphabetic';bg(i,t);
+  const loc=[v('city'),v('hood')&&'حي '+v('hood')].filter(Boolean).join(' – ');
+  if(i===0){logo(W/2,400+dy,340,A);text('قناة دايركت العقارية',660+dy,54,'#fff',800,A);text('عروض وطلبات عقارية',735+dy,34,'#f0e2c8',500,A);pill(kind()==='طلب'?'طلب جديد':'عرض جديد',890+dy,A)}
+  if(i===1){pill(`${kind()} لل${pur()}`,380+dy,A);const h=text(v('type')||'عقار',560+dy,110,'#fff',800,A);if(loc)text('📍 '+loc,560+h+40+dy,48,AC,700,A)}
+  if(i===2){let y=330+dy;text('التفاصيل',260+dy,56,AC,800,A);y+=stat('المساحة',v('area')&&v('area')+' م²',y,A);y+=stat('السعر',v('price')&&money(v('price')),y,A);y+=stat('عرض الشارع',v('street')&&v('street')+' م',y,A)}
+  if(i===3){let y=330+dy;const has=v('age')||v('face');if(has){text('مواصفات',260+dy,56,AC,800,A);y+=stat('الواجهة',v('face'),y,A);y+=stat('عمر العقار',v('age'),y,A)}
+    const d=v('desc');if(d){x.font=F(500,40);const L=wrap(d,W-140).slice(0,has?4:9);L.forEach((l,k)=>text(l,(has?y+60:360)+k*54+dy,40,'#fff',500,A))}else if(!has)text(loc||'قناة دايركت العقارية',600+dy,loc?64:54,'#fff',800,A)}
+  if(i===4){logo(W/2,280+dy,200,A);text('للتواصل',470+dy,52,AC,800,A);text(v('name')||'—',570+dy,70,'#fff',800,A);text(v('role'),640+dy,38,'#f0e2c8',500,A);
+    if(v('phone')){x.globalAlpha=A;x.fillStyle=AC;x.beginPath();x.roundRect(110,720+dy,W-220,110,55);x.fill();x.globalAlpha=1;x.direction='ltr';text(v('phone'),795+dy,60,PT2,800,A);x.direction='rtl'}
+    if(v('fal'))text('رخصة فال: '+v('fal'),920+dy,38,'#f0e2c8',500,A);text('قناة دايركت العقارية',H-110,40,'rgba(255,255,255,.7)',700,A)}
+  x.fillStyle=AC;x.fillRect(W-(T/DUR)*W,H-8,(T/DUR)*W,8);x.restore();
+  $('vprog').style.width=(T/DUR*100)+'%';
+}
+function run(onEnd){cancelAnimationFrame(raf);const s=performance.now();const f=n=>{const T=(n-s)/1000;if(T>=DUR){draw(DUR-.001);onEnd&&onEnd();return}draw(T);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+
+$('vprev').addEventListener('click',()=>{if(busy)return;$('vout').style.display='none';cv.style.display='block';$('vmsg').textContent='معاينة…';run(()=>$('vmsg').textContent='انتهت المعاينة. اضغط «إنتاج الفيديو» للحفظ.')});
+$('vmake').addEventListener('click',()=>{
+  if(busy)return;
+  if(!cv.captureStream||!window.MediaRecorder){$('vmsg').textContent='جهازك لا يدعم إنتاج الفيديو من المتصفح. جرّب Chrome أو Safari محدّث.';return}
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'];const mt=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  ext=mt.includes('mp4')?'mp4':'webm';
+  const st=cv.captureStream(30),rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:5e6}:{});const ch=[];
+  rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{busy=false;blob=new Blob(ch,{type:mt||'video/webm'});const vo=$('vout');vo.src=URL.createObjectURL(blob);vo.style.display='block';cv.style.display='none';
+    $('vmsg').textContent=`جاهز (${(blob.size/1048576).toFixed(1)} م.ب، ${ext.toUpperCase()}). احفظه ثم أرسله في القناة أو الحالة.`;$('vsave').hidden=false};
+  busy=true;$('vsave').hidden=true;$('vout').style.display='none';cv.style.display='block';$('vmsg').textContent='جاري الإنتاج… انتظر 15 ثانية ولا تقفل الصفحة';
+  rec.start(250);run(()=>setTimeout(()=>rec.stop(),200));
+});
+let dl=null;
+(async()=>{try{await document.fonts.load(F(800,40));await document.fonts.load(F(500,40))}catch(e){}draw(0.6);
+})();
+$('vsave').addEventListener('click',async()=>{if(!blob)return;
+  if(!dl){const fn=`قناة-دايركت-العقارية-${v('type')||'عقار'}.${ext}`;
+    try{const f=new File([blob],fn,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});$('vmsg').textContent='تم ✓';return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();$('vmsg').textContent='تم تنزيل الفيديو ✓';return}
+  try{await dl.save({filename:`قناة-دايركت-العقارية-${v('type')||'عقار'}.${ext}`,data:blob});$('vmsg').textContent='تم حفظ الفيديو ✓'}
+  catch(e){const c=e&&e.code;$('vmsg').textContent=c==='declined'?'تم إلغاء الحفظ.':c==='host_unavailable'?'التطبيق لا يقدر يحفظ الملفات هنا، افتح الصفحة من المتصفح.':c==='rate_limited'?'انتظر لحظة وحاول مرة ثانية.':'تعذّر الحفظ في هذه الواجهة.'}});
+}
+</script>
+</body>
+</html>
