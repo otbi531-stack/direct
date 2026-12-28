@@ -108,7 +108,7 @@ main{max-width:640px;margin:16px auto 40px;padding:0 14px}
     <div class="f"><label for="name">الاسم <span class="req">*</span></label><input id="name" autocomplete="name"></div>
     <div class="f"><label for="phone">الجوال <span class="req">*</span></label><input id="phone" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx"></div>
     <div class="f"><label for="fal">رقم رخصة فال</label><input id="fal" inputmode="numeric" dir="ltr"></div>
-    <div class="f"><label for="role">الصفة</label><select id="role"><option>وسيط عقاري</option><option>مالك</option><option>وكيل</option><option>مباشر المالك</option><option>مباشر المشتري</option><option>مع المالك</option><option>مع المشتري</option><option>مع الوكيل</option><option>مع مباشر المالك</option><option>مع مباشر المشتري</option></select></div>
+    <div class="f"><label for="role">الصفة</label><select id="role"><option>وسيط عقاري</option><option>مالك</option><option>مشتري</option><option>وكيل المالك</option><option>وكيل المشتري</option><option>مباشر المالك</option><option>مباشر المشتري</option><option>مباشر الوكيل</option><option>مع مباشر المالك</option><option>مع مباشر المشتري</option></select></div>
   </div>
 </section>
 </form>
@@ -218,7 +218,7 @@ function update(){
   wa.setAttribute('aria-disabled',m.length?'true':'false');
   try{localStorage.setItem('direct-adv',JSON.stringify({name:val('name'),phone:val('phone'),fal:val('fal'),role:val('role')}))}catch(e){}
 }
-try{const s=JSON.parse(localStorage.getItem('direct-adv')||'{}');['name','phone','fal','role'].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('direct-adv')||'{}');['name','phone','fal','role'].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}if(!$('role').value)$('role').selectedIndex=0;
 document.addEventListener('input',update);document.addEventListener('change',update);
 $('frm').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{
@@ -249,7 +249,7 @@ function fill(){
   if(m=t.match(/فال[^\d]{0,10}(\d{6,})/)){$('fal').value=m[1];c++}
   const urls=raw.match(/https?:\/\/\S+/g)||[];
   urls.forEach(u=>{if(/maps|goo\.gl|google\.[a-z.]+\/maps/.test(u)){$('map').value=u;c++}});
-  const role=['مع مباشر المالك','مع مباشر المشتري','مع المالك','مع المشتري','مع الوكيل','مباشر المالك','مباشر المشتري','وسيط عقاري','وكيل','مالك'].find(r=>t.includes(norm(r)));if(role){$('role').value=role;c++}
+  const role=[...$('role').options].map(o=>o.value).sort((a,b)=>b.length-a.length).find(r=>new RegExp('(^|[^\u0621-\u064a])'+norm(r)).test(t));if(role){$('role').value=role;c++}
   const fieldRx=[/عرض|طلب|مطلوب|للبيع|بيع|شراء|استثمار/,/حي[\s:]/,/مساحه|م2|م²|متر/,/سعر|سوم|ريال|الف|مليون/,/شارع/,/واجه|شمال|جنوب|شرق|غرب|زاويه/,/عمر|جديد/,/(?:\+?966|0)5\d{8}/,/فال/,/https?:\/\//,/وسيط|مالك|وكيل|مباشر|تواصل|جوال|واتس/,
     new RegExp(types.map(norm).join('|')),new RegExp(cities.map(norm).join('|'))];
   const rest=raw.split(/\n|،|؛|,(?!\d)|\s[-–]\s|\.(?!\d)/).map(s=>s.trim()).filter(s=>s&&!fieldRx.some(r=>r.test(norm(s))));
